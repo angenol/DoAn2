@@ -1,0 +1,5 @@
+.result-count {
+  color: var(--mut);
+  font-size: 14px;
+  margin: -8px 0 16px;
+}

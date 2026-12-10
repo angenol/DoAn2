@@ -1,0 +1,571 @@
+:root {
+  --navy: #14213d;
+  --gold: #c9a24a;
+  --bg: #faf8f3;
+  --ink: #222;
+  --mut: #6b7280;
+  --line: #e5e0d3;
+  --red: #b3261e;
+  --green: #1e7a46;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Header & Footer */
+#header {
+  background: var(--navy);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 12px;
+}
+
+.logo {
+  font: 700 22px Georgia, serif;
+  color: var(--gold);
+}
+
+.logo small {
+  font-size: 12px;
+  color: #fff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+nav a:hover,
+nav a.on {
+  background: rgba(255, 255, 255, .12);
+  color: var(--gold);
+}
+
+.badge {
+  background: var(--gold);
+  color: #000;
+  border-radius: 10px;
+  padding: 0 7px;
+  font-size: 12px;
+}
+
+.burger {
+  display: none;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 24px;
+}
+
+#footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  margin-top: 50px;
+  padding: 30px 0;
+  font-size: 14px;
+}
+
+#footer .wrap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+#footer b {
+  color: var(--gold);
+}
+
+/* Nút, tiêu đề, form, bảng, khung chung */
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #1a1a1a;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 15px;
+  text-align: center;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.btn.sm {
+  padding: 6px 14px;
+}
+
+.btn.big {
+  padding: 13px 26px;
+}
+
+.btn.alt {
+  background: var(--navy);
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.title {
+  font: 700 26px Georgia, serif;
+  margin: 34px 0 18px;
+  border-left: 4px solid var(--gold);
+  padding-left: 12px;
+}
+
+input,
+select,
+textarea {
+  padding: 10px 12px;
+  border: 1px solid #cfc8b6;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+  width: 100%;
+}
+
+.crumb {
+  color: var(--mut);
+  font-size: 14px;
+  margin: 18px 0;
+}
+
+.crumb a {
+  color: var(--navy);
+}
+
+.ok {
+  color: var(--green);
+}
+
+.bad {
+  color: var(--red);
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.tablewrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background: #f3efe3;
+  font-size: 14px;
+}
+
+.box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.box h2 {
+  margin-top: 0;
+  font-family: Georgia, serif;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px #0001;
+}
+
+.imgbox {
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.imgbox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--red);
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.tag.out {
+  left: auto;
+  right: 10px;
+  background: #444;
+}
+
+.card .body {
+  padding: 14px;
+}
+
+.card small {
+  color: var(--mut);
+}
+
+.card h3 {
+  margin: 4px 0 8px;
+  font-size: 16px;
+  min-height: 44px;
+}
+
+.card .btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.price {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.price s {
+  color: var(--mut);
+  font-weight: 400;
+  font-size: 14px;
+  margin-left: 6px;
+}
+
+.price.big {
+  font-size: 26px;
+}
+
+/* ===== Bổ sung dùng chung ===== */
+[hidden] {
+  display: none !important;
+}
+
+/* Thanh điều hướng: cụm tài khoản + giỏ hàng nằm sát mép phải */
+/* Menu trên MỘT hàng ngang, các mục sát nhau, khoảng cách đều và gọn */
+.bar {
+  flex-wrap: nowrap;
+}
+
+.logo {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#menu {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: 24px;
+}
+
+#header .wrap {
+  max-width: 1500px;
+}
+
+#menu a,
+#menu .who {
+  white-space: nowrap;
+  padding: 8px 9px;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.nav-sp {
+  display: none;
+}
+
+#menu .who {
+  color: var(--gold);
+  padding: 8px 6px;
+  white-space: nowrap;
+}
+
+#menu .cart-link {
+  margin-left: 0;
+}
+
+/* Thông báo (toast) */
+#toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translate(-50%, -20px);
+  z-index: 99999;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--green);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  max-width: 92vw;
+  text-align: center;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#toast.err {
+  background: var(--red);
+}
+
+/* Bố cục 2 cột (giỏ hàng, đặt hàng) */
+.two {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  margin: 30px auto;
+  align-items: start;
+}
+
+/* Form trong khung .box */
+.box label {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.box label > * {
+  margin-top: 5px;
+  font-weight: 400;
+}
+
+.narrow {
+  max-width: 440px;
+  margin: 40px auto;
+}
+
+.hint {
+  color: var(--mut);
+  font-size: 14px;
+  text-align: center;
+}
+
+.hint a {
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+.empty {
+  color: var(--mut);
+  text-align: center;
+  padding: 30px 10px;
+}
+
+/* Dòng tiền */
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.line span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.line b {
+  white-space: nowrap;
+}
+
+.line.total {
+  font-size: 18px;
+  border: 0;
+}
+
+/* Bộ lọc */
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filters input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filters select {
+  width: auto;
+}
+
+/* Cụm tăng giảm số lượng */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #cfc8b6;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.qty button {
+  width: 34px;
+  height: 36px;
+  border: 0;
+  background: #f0ece0;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.qty input {
+  width: 52px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  text-align: center;
+  border-radius: 0;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.qty input::-webkit-outer-spin-button,
+.qty input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.ticks {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  color: var(--mut);
+  font-size: 14px;
+}
+
+/* Màn hình hẹp: menu thu gọn thành nút ☰ */
+@media (max-width: 1300px) {
+  .burger {
+    display: block;
+  }
+
+  #menu {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    margin-left: 0;
+    background: var(--navy);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 10px;
+    flex: none;
+  }
+
+  #menu.open {
+    display: flex;
+  }
+
+  .bar {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 800px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+
+  #footer .wrap {
+    grid-template-columns: 1fr;
+  }
+}

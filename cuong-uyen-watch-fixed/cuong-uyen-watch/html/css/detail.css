@@ -1,0 +1,68 @@
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px;
+}
+
+.detail h1 {
+  font: 700 30px Georgia, serif;
+  margin: 4px 0;
+}
+
+.imgbox2 {
+  position: relative;
+}
+
+.imgbox2 img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.save {
+  color: var(--green);
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin: 34px 0 0;
+  border-bottom: 2px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.tabs button {
+  background: none;
+  border: 0;
+  padding: 12px 18px;
+  cursor: pointer;
+  font: 600 15px "Segoe UI", system-ui, sans-serif;
+  color: var(--mut);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+
+.tabs button.on {
+  color: var(--navy);
+  border-color: var(--gold);
+}
+
+.tabbody {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 0;
+  padding: 20px;
+  border-radius: 0 0 10px 10px;
+}
+
+.spec th {
+  width: 35%;
+}
+
+@media (max-width: 800px) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
+}

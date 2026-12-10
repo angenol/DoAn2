@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị | Cường Uyên Watches</title>
+  <link rel="stylesheet" href="../html/css/common.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- ================= HEADER ================= -->
+  <header id="header">
+    <div class="wrap bar">
+      <a class="logo" href="../html/index.html">⚙ Quản trị <small>Cường Uyên</small></a>
+      <nav id="nv">
+        <span class="who" id="navWho" hidden></span>
+        <a href="../html/index.html" id="navSite">Về website</a>
+        <a href="#" id="out" hidden>Đăng xuất</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= ĐĂNG NHẬP QUẢN TRỊ ================= -->
+    <div class="wrap" id="gate" hidden>
+      <form id="f" class="box narrow">
+        <h2>Đăng nhập quản trị</h2>
+        <p class="bad" id="gateDenied" hidden>Tài khoản này không có quyền quản trị.</p>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Mật khẩu<input name="pass" type="password" required></label>
+        <button class="btn big">Đăng nhập</button>
+        <p class="hint">Mặc định: admin@cuonguyen.vn / admin123</p>
+      </form>
+    </div>
+
+    <!-- ================= KHUNG QUẢN TRỊ ================= -->
+    <div class="adm" id="app" hidden>
+      <aside class="side">
+        <a href="#" data-act="tab" data-tab="dash" data-perm="dash">📊 Tổng quan</a>
+        <a href="#" data-act="tab" data-tab="prod" data-perm="prod">⌚ Sản phẩm</a>
+        <a href="#" data-act="tab" data-tab="cat" data-perm="cat">🗂️ Danh mục</a>
+        <a href="#" data-act="tab" data-tab="sup" data-perm="sup">🏭 Nhà cung cấp</a>
+        <a href="#" data-act="tab" data-tab="ord" data-perm="ord">🧾 Đơn hàng</a>
+        <a href="#" data-act="tab" data-tab="promo" data-perm="promo">🏷️ Khuyến mãi</a>
+        <a href="#" data-act="tab" data-tab="stats" data-perm="stats">📈 Thống kê</a>
+        <a href="#" data-act="tab" data-tab="staff" data-perm="staff">🧑‍💼 Nhân viên</a>
+        <a href="#" data-act="tab" data-tab="usr" data-perm="usr">👥 Khách hàng</a>
+      </aside>
+
+      <section class="content">
+
+        <!-- ---------- Tổng quan ---------- -->
+        <div class="panel" id="p-dash" hidden>
+          <div class="tb"><h2>Tổng quan</h2></div>
+          <div class="stats">
+            <div class="stat">Sản phẩm<b id="dProd"></b></div>
+            <div class="stat">Đơn hàng<b id="dOrd"></b></div>
+            <div class="stat">Khách hàng<b id="dCus"></b></div>
+            <div class="stat" data-perm="revenue">Doanh thu<b id="dRev"></b></div>
+          </div>
+          <h3>Đơn hàng mới nhất</h3>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Mã</th><th>Khách</th><th>Sản phẩm</th><th>Tổng</th><th>Ngày</th><th>Trạng thái</th></tr></thead>
+              <tbody id="dashOrders"></tbody>
+            </table>
+          </div>
+          <p class="empty" hidden>Chưa có đơn hàng.</p>
+        </div>
+
+        <!-- ---------- Danh mục sản phẩm ---------- -->
+        <div class="panel" id="p-cat" hidden>
+          <div class="tb"><h2>Danh mục sản phẩm</h2><button class="btn" data-act="editCat">+ Thêm danh mục</button></div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Tên danh mục</th><th>Mô tả</th><th>Số sản phẩm</th><th></th></tr></thead>
+              <tbody id="catBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" hidden>Chưa có danh mục nào.</p>
+        </div>
+
+        <!-- ---------- Sản phẩm ---------- -->
+        <div class="panel" id="p-prod" hidden>
+          <div class="tb">
+            <h2>Sản phẩm</h2>
+            <div class="row flush">
+              <select id="pcat" class="auto"></select>
+              <button class="btn" data-act="editP">+ Thêm sản phẩm</button>
+            </div>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Ảnh</th><th>Tên</th><th>Hãng</th><th>Danh mục</th><th>Nhà cung cấp</th><th>Giá</th><th>Kho</th><th></th></tr></thead>
+              <tbody id="prodBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" hidden>Chưa có sản phẩm.</p>
+        </div>
+
+        <!-- ---------- Nhà cung cấp ---------- -->
+        <div class="panel" id="p-sup" hidden>
+          <div class="tb"><h2>Nhà cung cấp</h2><button class="btn" data-act="editS">+ Thêm nhà cung cấp</button></div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Nhà cung cấp</th><th>Người liên hệ</th><th>Liên hệ</th><th>Địa chỉ</th><th>Sản phẩm cung cấp</th><th></th></tr></thead>
+              <tbody id="supBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" hidden>Chưa có nhà cung cấp.</p>
+        </div>
+
+        <!-- ---------- Đơn hàng ---------- -->
+        <div class="panel" id="p-ord" hidden>
+          <div class="tb"><h2>Đơn hàng</h2><button class="btn" data-act="addO">+ Thêm đơn tại cửa hàng</button></div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Mã</th><th>Khách</th><th>Sản phẩm</th><th>Tổng</th><th>Ngày</th><th>Trạng thái</th><th></th></tr></thead>
+              <tbody id="ordBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" hidden>Chưa có đơn hàng.</p>
+        </div>
+
+        <!-- ---------- Khuyến mãi ---------- -->
+        <div class="panel" id="p-promo" hidden>
+          <div class="tb"><h2>Quản lý khuyến mãi</h2></div>
+          <div class="box promo-box">
+            <div class="promo-grid">
+              <label>Tên chương trình<input id="pn"></label>
+              <label>Giảm (%)<input id="pp" type="number" min="1" max="90" value="10"></label>
+              <label>Kết thúc (tùy chọn)<input id="pe" type="date"></label>
+            </div>
+            <div class="row promo-actions">
+              <button class="btn" data-act="applyPromo">Áp dụng cho sản phẩm đã chọn</button>
+              <button class="btn danger" data-act="removePromo">Gỡ khuyến mãi sản phẩm đã chọn</button>
+            </div>
+            <p class="hint left">Tick chọn đồng hồ bên dưới. Giá sau giảm được làm tròn đến nghìn đồng. Khuyến mãi tự gỡ và trả lại giá cũ khi qua ngày kết thúc.</p>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th><input type="checkbox" id="all" class="chk"></th><th>Sản phẩm</th><th>Giá bán</th><th>Giá gốc</th><th>Khuyến mãi</th></tr></thead>
+              <tbody id="promoBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" hidden>Chưa có sản phẩm.</p>
+        </div>
+
+        <!-- ---------- Thống kê ---------- -->
+        <div class="panel" id="p-stats" hidden>
+          <div class="tb">
+            <h2>Thống kê</h2>
+            <select id="rg" class="auto">
+              <option value="7">7 ngày qua</option>
+              <option value="30">30 ngày qua</option>
+              <option value="365">12 tháng qua</option>
+              <option value="0">Tất cả</option>
+            </select>
+          </div>
+          <div class="stats">
+            <div class="stat">Doanh thu<b id="sRev"></b></div>
+            <div class="stat">Số đơn<b id="sCnt"></b></div>
+            <div class="stat">Giá trị TB / đơn<b id="sAvg"></b></div>
+            <div class="stat">Tỷ lệ hủy<b id="sCancel"></b></div>
+            <div class="stat">Đơn tại quầy / online<b id="sChan"></b></div>
+          </div>
+          <div class="box gap">
+            <h3 class="flush">Doanh thu <span id="sChartTitle"></span></h3>
+            <div class="cols" id="sChart"></div>
+          </div>
+          <div class="grid-auto">
+            <div class="box hbox" id="hbTop"><h3 class="flush">🏆 Bán chạy nhất</h3><div class="hb-list"></div><p class="empty" hidden>Chưa có dữ liệu</p></div>
+            <div class="box hbox" id="hbWho"><h3 class="flush">Doanh thu theo kênh / nhân viên</h3><div class="hb-list"></div><p class="empty" hidden>Chưa có dữ liệu</p></div>
+            <div class="box hbox" id="hbCat"><h3 class="flush">Doanh thu theo danh mục</h3><div class="hb-list"></div><p class="empty" hidden>Chưa có dữ liệu</p></div>
+            <div class="box hbox" id="hbBrand"><h3 class="flush">Doanh thu theo thương hiệu</h3><div class="hb-list"></div><p class="empty" hidden>Chưa có dữ liệu</p></div>
+            <div class="box hbox" id="hbStatus"><h3 class="flush">Đơn theo trạng thái</h3><div class="hb-list"></div><p class="empty" hidden>Chưa có dữ liệu</p></div>
+            <div class="box hbox" id="hbLow"><h3 class="flush">⚠️ Sắp hết hàng (≤ 5)</h3><div class="hb-list"></div><p class="empty" hidden>Chưa có dữ liệu</p></div>
+          </div>
+        </div>
+
+        <!-- ---------- Nhân viên ---------- -->
+        <div class="panel" id="p-staff" hidden>
+          <div class="tb">
+            <h2>Quản lý nhân viên</h2>
+            <div class="row flush">
+              <select id="sfl" class="auto">
+                <option value="all">Tất cả</option>
+                <option value="working">Đang làm việc</option>
+                <option value="resigned">Đã nghỉ việc</option>
+              </select>
+              <button class="btn" data-act="editSt">+ Thêm nhân viên</button>
+            </div>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Nhân viên</th><th>Liên hệ</th><th>Ngày vào làm</th><th>Trạng thái</th><th>Đơn đã bán</th><th>Doanh số</th><th>Hoạt động gần nhất</th><th></th></tr></thead>
+              <tbody id="staffBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" hidden>Không có nhân viên nào.</p>
+
+          <h3>Nhật ký hoạt động</h3>
+          <div class="filters"><select id="lgs" class="auto"></select></div>
+          <div id="logBox" hidden>
+            <div data-perbar></div>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>Thời gian</th><th>Người thực hiện</th><th>Hoạt động</th><th>Chi tiết</th></tr></thead>
+                <tbody id="logBody"></tbody>
+              </table>
+            </div>
+            <p class="empty" hidden>Chưa có hoạt động.</p>
+          </div>
+        </div>
+
+        <!-- ---------- Chi tiết nhân viên ---------- -->
+        <div class="panel" id="p-staffDetail" hidden>
+          <div class="tb">
+            <h2><span id="sdName"></span>
+              <span class="st st-ok" id="sdOk">Đang làm việc</span>
+              <span class="st st-off" id="sdOff" hidden>Đã nghỉ việc</span></h2>
+            <button class="btn alt auto" data-act="tab" data-tab="staff">← Quay lại</button>
+          </div>
+          <p><small id="sdInfo"></small></p>
+          <div data-perbar></div>
+          <div class="stats">
+            <div class="stat">Đơn đã bán<b id="sdOrders"></b></div>
+            <div class="stat">Doanh số<b id="sdRev"></b></div>
+            <div class="stat">Hoàn thành<b id="sdDone"></b></div>
+            <div class="stat">Đã hủy<b id="sdCancel"></b></div>
+            <div class="stat">Số thao tác<b id="sdLogs"></b></div>
+          </div>
+          <div class="box gap" id="sdChartBox" hidden>
+            <h3 class="flush">Doanh số <span id="sdChartTitle"></span></h3>
+            <div class="cols" id="sdChart"></div>
+          </div>
+          <h3>Đơn hàng đã bán</h3>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Mã</th><th>Khách</th><th>Sản phẩm</th><th>Tổng</th><th>Ngày</th><th>Trạng thái</th></tr></thead>
+              <tbody id="sdOrdBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" hidden>Chưa có đơn hàng.</p>
+          <h3>Lịch sử hoạt động</h3>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Thời gian</th><th>Người thực hiện</th><th>Hoạt động</th><th>Chi tiết</th></tr></thead>
+              <tbody id="sdLogBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" hidden>Chưa có hoạt động.</p>
+        </div>
+
+        <!-- ---------- Khách hàng ---------- -->
+        <div class="panel" id="p-usr" hidden>
+          <div class="tb"><h2>Quản lý khách hàng</h2><button class="btn" data-act="editC">+ Thêm khách hàng</button></div>
+          <div class="filters"><input id="cs" placeholder="🔍 Tìm theo tên, email, số điện thoại..."></div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Khách hàng</th><th>Liên hệ</th><th>Ngày đăng ký</th><th>Số đơn</th><th>Tổng chi tiêu</th><th>Mua gần nhất</th><th></th></tr></thead>
+              <tbody id="custBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" hidden>Không có khách hàng nào.</p>
+        </div>
+
+        <!-- ---------- Chi tiết khách hàng ---------- -->
+        <div class="panel" id="p-custDetail" hidden>
+          <div class="tb">
+            <h2 id="cdName"></h2>
+            <div class="row flush">
+              <button class="btn sm alt" data-act="editC" id="cdEdit">Sửa</button>
+              <button class="btn alt auto" data-act="tab" data-tab="usr">← Quay lại</button>
+            </div>
+          </div>
+          <div class="box gap">
+            <p class="flush">📧 <span id="cdEmail"></span><br>📞 <span id="cdPhone"></span><br>📍 <span id="cdAddr"></span><br>🗓️ Đăng ký: <span id="cdCreated"></span></p>
+          </div>
+          <div data-perbar></div>
+          <div class="stats">
+            <div class="stat">Số đơn<b id="cdOrders"></b></div>
+            <div class="stat">Tổng chi tiêu<b id="cdSpent"></b></div>
+            <div class="stat">Hoàn thành<b id="cdDone"></b></div>
+            <div class="stat">Đã hủy<b id="cdCancel"></b></div>
+          </div>
+          <div class="box gap hbox" id="hbFav"><h3 class="flush">Hay mua</h3><div class="hb-list"></div><p class="empty" hidden>Chưa có dữ liệu</p></div>
+          <h3>Lịch sử mua hàng</h3>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Mã</th><th>Khách</th><th>Sản phẩm</th><th>Tổng</th><th>Ngày</th><th>Trạng thái</th></tr></thead>
+              <tbody id="cdOrdBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" hidden>Chưa có đơn hàng.</p>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= HỘP THOẠI (FORM) ================= -->
+
+  <dialog id="dlgProd">
+    <form id="pf">
+      <h2 data-f="title"></h2>
+      <label>Tên<input name="name" required></label>
+      <div class="g2">
+        <label>Thương hiệu<input name="brand" required></label>
+        <label>Loại
+          <select name="type"><option>Nam</option><option>Nữ</option><option>Unisex</option></select>
+        </label>
+        <label>Giá bán (₫)<input name="price" type="number" min="0" required></label>
+        <label>Giá gốc (₫)<input name="old" type="number" min="0"></label>
+        <label>Tồn kho<input name="stock" type="number" min="0" required></label>
+        <label>Màu mặt (ảnh mặc định)<input name="color" type="color" value="#1b1b1b"></label>
+      </div>
+      <div class="g2">
+        <label>Danh mục<select name="categoryId"></select></label>
+        <label>Nhà cung cấp<select name="supplierId"></select></label>
+      </div>
+      <label>Link ảnh (để trống = ảnh mặc định)<input name="img"></label>
+      <label>Thông số (mỗi dòng dạng "Tên: giá trị", để trống = mặc định)<textarea name="specsText" rows="4"></textarea></label>
+      <label>Mô tả<textarea name="desc" rows="3"></textarea></label>
+      <div class="row"><button class="btn">Lưu</button><button type="button" class="btn alt" data-act="closeDlg">Hủy</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgOrder">
+    <form id="of">
+      <h2>Sửa đơn <span data-f="id"></span></h2>
+      <label>Họ tên<input name="name" required></label>
+      <div class="g2">
+        <label>Điện thoại<input name="phone" required></label>
+        <label>Trạng thái
+          <select name="status">
+            <option>Chờ xử lý</option><option>Đang giao</option><option>Hoàn thành</option><option>Đã hủy</option>
+          </select>
+        </label>
+      </div>
+      <label>Địa chỉ<input name="addr" required></label>
+      <label>Ghi chú<textarea name="note" rows="2"></textarea></label>
+      <label>Thanh toán
+        <select name="pay">
+          <option>Tiền mặt tại quầy</option><option>Chuyển khoản ngân hàng</option><option>Quẹt thẻ</option><option>Thanh toán khi nhận hàng (COD)</option>
+        </select>
+      </label>
+      <p><b>Sản phẩm:</b></p>
+      <div id="ofItems"></div>
+      <p class="line total"><span>Tổng</span><b data-f="total"></b></p>
+      <div class="row"><button class="btn">Lưu</button><button type="button" class="btn alt" data-act="closeDlg">Hủy</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgAdd">
+    <form id="af">
+      <h2>Thêm đơn tại cửa hàng</h2>
+      <label>Khách có tài khoản (tùy chọn)<select name="uid" id="uid"></select></label>
+      <div class="g2">
+        <label>Họ tên<input name="name" required></label>
+        <label>Điện thoại<input name="phone" required></label>
+      </div>
+      <label>Địa chỉ<input name="addr" value="Mua tại cửa hàng"></label>
+      <div class="g2">
+        <label>Thanh toán
+          <select name="pay">
+            <option>Tiền mặt tại quầy</option><option>Chuyển khoản ngân hàng</option><option>Quẹt thẻ</option><option>Thanh toán khi nhận hàng (COD)</option>
+          </select>
+        </label>
+        <label>Trạng thái
+          <select name="status">
+            <option>Chờ xử lý</option><option>Đang giao</option><option selected>Hoàn thành</option><option>Đã hủy</option>
+          </select>
+        </label>
+      </div>
+      <label>Ghi chú<textarea name="note" rows="2"></textarea></label>
+      <b>Sản phẩm</b>
+      <div id="addRows"></div>
+      <button type="button" class="btn sm alt auto" data-act="addRow">+ Thêm dòng</button>
+      <p class="line total"><span>Tổng cộng</span><b id="addTot">0₫</b></p>
+      <div class="row"><button class="btn">Tạo đơn</button><button type="button" class="btn alt" data-act="closeDlg">Hủy</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgCat">
+    <form id="catf">
+      <h2 data-f="title"></h2>
+      <label>Tên danh mục<input name="name" required></label>
+      <label>Mô tả<textarea name="desc" rows="3"></textarea></label>
+      <div class="row"><button class="btn">Lưu</button><button type="button" class="btn alt" data-act="closeDlg">Hủy</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgSup">
+    <form id="sf">
+      <h2 data-f="title"></h2>
+      <label>Tên nhà cung cấp<input name="name" required></label>
+      <div class="g2">
+        <label>Người liên hệ<input name="contact"></label>
+        <label>Điện thoại<input name="phone" required></label>
+      </div>
+      <label>Email<input name="email" type="email"></label>
+      <label>Địa chỉ<input name="address"></label>
+      <label>Ghi chú<textarea name="note" rows="2"></textarea></label>
+      <div class="row"><button class="btn">Lưu</button><button type="button" class="btn alt" data-act="closeDlg">Hủy</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgStaff">
+    <form id="tf">
+      <h2 data-f="title"></h2>
+      <label>Họ tên<input name="name" required></label>
+      <div class="g2">
+        <label>Email (đăng nhập)<input name="email" type="email" required autocomplete="off"></label>
+        <label>Điện thoại<input name="phone" required></label>
+        <label>Mật khẩu<input name="pass" required minlength="6" autocomplete="new-password"></label>
+        <label>Ngày vào làm<input name="joined" type="date"></label>
+        <label>Trạng thái
+          <select name="status"><option value="working">Đang làm việc</option><option value="resigned">Đã nghỉ việc</option></select>
+        </label>
+        <label>Ngày nghỉ việc<input name="left" type="date"></label>
+      </div>
+      <p class="hint left">Nhân viên đã nghỉ việc sẽ không đăng nhập được, nhưng lịch sử bán hàng vẫn được giữ.</p>
+      <div class="row"><button class="btn">Lưu</button><button type="button" class="btn alt" data-act="closeDlg">Hủy</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgCust">
+    <form id="cf">
+      <h2 data-f="title"></h2>
+      <label>Họ tên<input name="name" required></label>
+      <div class="g2">
+        <label>Email<input name="email" type="email" required autocomplete="off"></label>
+        <label>Điện thoại<input name="phone" required></label>
+      </div>
+      <label>Địa chỉ<input name="addr"></label>
+      <label id="cfPassWrap"><span id="cfPassLbl">Mật khẩu</span><input name="pass" required minlength="6" autocomplete="new-password"></label>
+      <div class="row"><button class="btn">Lưu</button><button type="button" class="btn alt" data-act="closeDlg">Hủy</button></div>
+    </form>
+  </dialog>
+
+  <!-- ================= MẪU DÒNG / THÀNH PHẦN (JS chỉ nhân bản và điền dữ liệu) ================= -->
+
+  <template id="tpl-order-row">
+    <tr>
+      <td><b data-f="id"></b><small data-if="src" hidden><br>🏪 <span data-f="src"></span></small></td>
+      <td><span data-f="name"></span><br><small data-f="contact"></small></td>
+      <td data-items></td>
+      <td data-f="total"></td>
+      <td><small data-f="date"></small></td>
+      <td>
+        <span class="st" data-view data-f="status"></span>
+        <select class="status-sel" data-edit data-change="setSt">
+          <option>Chờ xử lý</option><option>Đang giao</option><option>Hoàn thành</option><option>Đã hủy</option>
+        </select>
+      </td>
+      <td class="act" data-edit>
+        <button class="btn sm alt" data-act="editO">Sửa</button>
+        <button class="btn sm danger" data-act="delO" data-perm="delOrd">Xóa</button>
+      </td>
+    </tr>
+  </template>
+
+  <template id="tpl-item-line"><div data-f="text"></div></template>
+
+  <template id="tpl-prod-row">
+    <tr>
+      <td><img class="thumb" data-f="img" alt="" width="48" height="48"></td>
+      <td data-f="name"></td>
+      <td data-f="brand"></td>
+      <td><small data-f="category"></small></td>
+      <td><small data-f="supplier"></small></td>
+      <td data-f="price"></td>
+      <td data-f="stock"></td>
+      <td class="act">
+        <button class="btn sm alt" data-act="editP">Sửa</button>
+        <button class="btn sm danger" data-act="delP" data-perm="delProd">Xóa</button>
+      </td>
+    </tr>
+  </template>
+
+  <template id="tpl-cat-row">
+    <tr>
+      <td><b data-f="name"></b></td>
+      <td><small data-f="desc"></small></td>
+      <td data-f="count"></td>
+      <td class="act">
+        <button class="btn sm" data-act="viewCat">Xem sản phẩm</button>
+        <button class="btn sm alt" data-act="editCat">Sửa</button>
+        <button class="btn sm danger" data-act="delCat">Xóa</button>
+      </td>
+    </tr>
+  </template>
+
+  <template id="tpl-sup-row">
+    <tr>
+      <td><b data-f="name"></b><small data-if="note" hidden><br><span data-f="note"></span></small></td>
+      <td data-f="contact"></td>
+      <td><small><span data-f="phone"></span><br><span data-f="email"></span></small></td>
+      <td><small data-f="address"></small></td>
+      <td><span data-f="count"></span><small data-if="names" hidden><br><span data-f="names"></span></small></td>
+      <td class="act">
+        <button class="btn sm alt" data-act="editS">Sửa</button>
+        <button class="btn sm danger" data-act="delS">Xóa</button>
+      </td>
+    </tr>
+  </template>
+
+  <template id="tpl-promo-row">
+    <tr>
+      <td><input type="checkbox" class="pk chk"></td>
+      <td data-f="name"></td>
+      <td data-f="price"></td>
+      <td data-f="old"></td>
+      <td>
+        <span class="st st-promo" data-if="promo" hidden data-f="promoText"></span>
+        <span class="st" data-if="pre" hidden data-f="preText"></span>
+        <small data-if="none" hidden>Không có</small>
+      </td>
+    </tr>
+  </template>
+
+  <template id="tpl-staff-row">
+    <tr>
+      <td><b data-f="name"></b></td>
+      <td><small><span data-f="email"></span><br><span data-f="phone"></span></small></td>
+      <td><small data-f="joined"></small></td>
+      <td>
+        <span class="st st-ok" data-if="working">Đang làm việc</span>
+        <span class="st st-off" data-if="resigned" hidden>Đã nghỉ việc</span>
+        <small data-if="left" hidden><br>Nghỉ từ <span data-f="left"></span></small>
+      </td>
+      <td data-f="orders"></td>
+      <td data-f="revenue"></td>
+      <td>
+        <small data-if="hasAct" hidden><span data-f="lastT"></span><br><span data-f="lastA"></span></small>
+        <small data-if="noAct">Chưa có</small>
+      </td>
+      <td class="act">
+        <button class="btn sm" data-act="staffDetail">Lịch sử bán hàng</button>
+        <button class="btn sm alt" data-act="editSt">Sửa</button>
+        <button class="btn sm danger" data-act="delSt">Xóa</button>
+      </td>
+    </tr>
+  </template>
+
+  <template id="tpl-log-row">
+    <tr>
+      <td><small data-f="t"></small></td>
+      <td><span data-f="name"></span> <small data-f="role"></small></td>
+      <td data-f="action"></td>
+      <td data-f="detail"></td>
+    </tr>
+  </template>
+
+  <template id="tpl-cust-row">
+    <tr>
+      <td><b data-f="name"></b></td>
+      <td><small><span data-f="email"></span><br><span data-f="phone"></span></small></td>
+      <td><small data-f="created"></small></td>
+      <td data-f="orders"></td>
+      <td data-f="spent"></td>
+      <td><small data-f="last"></small></td>
+      <td class="act">
+        <button class="btn sm" data-act="custDetail">Chi tiết</button>
+        <button class="btn sm alt" data-act="editC">Sửa</button>
+        <button class="btn sm danger" data-act="delC" data-perm="delUsr">Xóa</button>
+      </td>
+    </tr>
+  </template>
+
+  <template id="tpl-add-row">
+    <div class="addrow">
+      <select class="ps"></select>
+      <input class="pq" type="number" min="1" value="1">
+      <button type="button" class="x" data-act="rmRow">✕</button>
+    </div>
+  </template>
+
+  <template id="tpl-col">
+    <div class="col"><div class="bar"></div><small data-f="label"></small></div>
+  </template>
+
+  <template id="tpl-hbar">
+    <div class="hb">
+      <div class="line"><span data-f="name"></span><b data-f="value"></b></div>
+      <div class="hb-track"><div class="hb-fill"></div></div>
+    </div>
+  </template>
+
+  <template id="tpl-perbar">
+    <div class="filters perbar">
+      <select class="pm auto">
+        <option value="day">Theo ngày</option>
+        <option value="month">Theo tháng</option>
+        <option value="year">Theo năm</option>
+        <option value="all">Tất cả thời gian</option>
+      </select>
+      <input class="pv" data-mode="day" type="date" hidden>
+      <input class="pv" data-mode="month" type="month" hidden>
+      <input class="pv" data-mode="year" type="number" min="2000" max="2100" hidden>
+    </div>
+  </template>
+
+  <script src="../html/js/store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

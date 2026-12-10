@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản phẩm | Cường Uyên Watches</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/products.css">
+  <script src="js/store.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="products">
+  <header id="header">
+    <div class="wrap bar">
+      <a class="logo" href="index.html">⌚ Cường Uyên <small>Watches</small></a>
+      <button type="button" class="burger" aria-label="Menu">☰</button>
+      <nav id="menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html" class="on">Sản phẩm</a>
+        <a href="promo.html">Khuyến mãi</a>
+        <a href="order.html">Đặt hàng</a>
+        <span class="nav-sp"></span>
+        <a href="login.html" data-guest>Đăng nhập</a>
+        <a href="register.html" data-guest class="btn sm">Đăng ký</a>
+        <a href="cart.html" class="cart-link">Giỏ hàng <b class="badge">0</b></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <h2 class="title">Tất cả sản phẩm</h2>
+      <div class="filters">
+        <input id="q" type="search" placeholder="🔍 Tìm tên đồng hồ...">
+        <select id="c"><option value="">Mọi danh mục</option></select>
+        <select id="b"><option value="">Mọi thương hiệu</option></select>
+        <select id="t">
+          <option value="">Mọi loại</option>
+          <option>Nam</option>
+          <option>Nữ</option>
+          <option>Unisex</option>
+        </select>
+        <select id="s">
+          <option value="">Sắp xếp</option>
+          <option value="a">Giá tăng dần</option>
+          <option value="d">Giá giảm dần</option>
+        </select>
+      </div>
+      <p class="result-count" id="count"></p>
+      <div class="grid" id="list"></div>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div class="wrap">
+      <div><b>⌚ Cường Uyên Watches</b><p>Đồng hồ chính hãng – Bảo hành 5 năm – Đổi trả 30 ngày.</p></div>
+      <div><b>Liên hệ</b><p>📍 123 Đường Láng, Đống Đa, Hà Nội<br>☎ 0900 000 000<br>✉ lienhe@cuonguyen.vn</p></div>
+      <div><b>© 2026</b><p>Cường Uyên Watches – website tĩnh HTML, CSS &amp; JavaScript.</p></div>
+    </div>
+  </footer>
+</body>
+</html>

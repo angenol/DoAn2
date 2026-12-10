@@ -1,0 +1,32 @@
+.promo-hero {
+  background: linear-gradient(120deg, #7a1f2b, #b3261e);
+  color: #fff;
+  padding: 44px 0;
+  text-align: center;
+}
+
+.promo-hero h1 {
+  font: 700 34px Georgia, serif;
+  margin: 0 0 8px;
+}
+
+.offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.offers div {
+  background: #fff;
+  border: 1px dashed var(--gold);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.offers span {
+  color: var(--mut);
+  font-size: 14px;
+}

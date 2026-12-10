@@ -1,0 +1,16 @@
+.box .btn {
+  width: 100%;
+}
+
+.success {
+  text-align: center;
+}
+
+.success .ico {
+  font-size: 56px;
+}
+
+.success .btn {
+  width: auto;
+  margin: 6px 4px 0;
+}
