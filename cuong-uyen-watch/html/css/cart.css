@@ -1,0 +1,79 @@
+.prod {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 200px;
+}
+
+.prod img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.prod small {
+  color: var(--mut);
+}
+
+.x {
+  background: none;
+  border: 0;
+  color: var(--red);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px 8px;
+}
+
+.sum {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 20px 0 40px;
+}
+
+.sum-items {
+  margin-bottom: 14px;
+}
+
+.coupon {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+
+.coupon input {
+  flex: 1;
+}
+
+.coupon-msg {
+  font-size: 13px;
+  margin: 0 0 10px;
+  min-height: 18px;
+}
+
+.coupon-msg.ok {
+  color: var(--green);
+}
+
+.coupon-msg.bad {
+  color: var(--red);
+}
+
+.box .row .btn {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .prod {
+    min-width: 150px;
+  }
+
+  .prod img {
+    width: 48px;
+    height: 48px;
+  }
+}

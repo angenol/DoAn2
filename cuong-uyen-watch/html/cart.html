@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ hàng | Cường Uyên Watches</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <script src="js/store.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="cart">
+  <header id="header">
+    <div class="wrap bar">
+      <a class="logo" href="index.html">⌚ Cường Uyên <small>Watches</small></a>
+      <button type="button" class="burger" aria-label="Menu">☰</button>
+      <nav id="menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html">Sản phẩm</a>
+        <a href="promo.html">Khuyến mãi</a>
+        <a href="order.html">Đặt hàng</a>
+        <span class="nav-sp"></span>
+        <a href="login.html" data-guest>Đăng nhập</a>
+        <a href="register.html" data-guest class="btn sm">Đăng ký</a>
+        <a href="cart.html" class="cart-link on">Giỏ hàng <b class="badge">0</b></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="crumb"><a href="index.html">Trang chủ</a> / <span>Giỏ hàng</span></div>
+      <h1 class="title">Giỏ hàng của bạn</h1>
+
+      <div class="box empty" id="cartEmpty" hidden>
+        <p>Chưa có sản phẩm nào trong giỏ hàng.</p>
+        <a href="products.html" class="btn">Xem đồng hồ</a>
+      </div>
+
+      <div class="two" id="cartFull">
+        <div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr><th>Sản phẩm</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền</th><th></th></tr>
+              </thead>
+              <tbody id="cartBody"></tbody>
+            </table>
+          </div>
+          <div class="sum">
+            <a href="products.html" class="btn alt sm">← Tiếp tục xem đồng hồ</a>
+          </div>
+        </div>
+
+        <aside class="box">
+          <h2>Tóm tắt đơn hàng</h2>
+          <div class="sum-items" id="sumItems"></div>
+
+          <div class="coupon">
+            <input type="text" id="couponInput" placeholder="Nhập mã ưu đãi (VD: WELCOME5)">
+            <button type="button" class="btn alt sm" id="couponBtn">Áp dụng</button>
+          </div>
+          <p class="coupon-msg" id="couponMsg"></p>
+
+          <div class="line"><span>Tạm tính</span><b id="subLine"></b></div>
+          <div class="line" id="discRow" hidden><span id="discLabel"></span><b class="ok" id="discLine"></b></div>
+          <div class="line"><span>Phí giao hàng</span><b id="shipLine"></b></div>
+          <div class="line total"><span>Tổng thanh toán</span><b class="price" id="totalLine"></b></div>
+
+          <div class="row">
+            <a href="order.html" class="btn big">Đặt hàng ngay</a>
+          </div>
+
+          <ul class="ticks">
+            <li>✓ Hàng chính hãng 100%, đầy đủ hộp sổ thẻ</li>
+            <li>✓ Bảo hành 5 năm tại hệ thống Cường Uyên</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div class="wrap">
+      <div><b>⌚ Cường Uyên Watches</b><p>Đồng hồ chính hãng – Bảo hành 5 năm – Đổi trả 30 ngày.</p></div>
+      <div><b>Liên hệ</b><p>📍 123 Đường Láng, Đống Đa, Hà Nội<br>☎ 0900 000 000<br>✉ lienhe@cuonguyen.vn</p></div>
+      <div><b>© 2026</b><p>Cường Uyên Watches – website tĩnh HTML, CSS &amp; JavaScript.</p></div>
+    </div>
+  </footer>
+</body>
+</html>
