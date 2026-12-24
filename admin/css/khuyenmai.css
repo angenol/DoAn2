@@ -1,0 +1,29 @@
+/* Khuyến mãi */
+.st-promo {
+  background: #fde8e6;
+  color: var(--red);
+}
+
+.promo-box {
+  margin-bottom: 16px;
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
+}
+
+.promo-actions {
+  margin-top: 0;
+}
+
+.promo-actions .btn {
+  width: auto;
+}
+
+@media (max-width: 800px) {
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+}
