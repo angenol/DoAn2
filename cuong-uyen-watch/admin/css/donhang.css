@@ -1,0 +1,7 @@
+/* Đơn hàng: dòng sản phẩm trong hộp thoại tạo đơn */
+.addrow {
+  display: grid;
+  grid-template-columns: 3fr 1fr auto;
+  gap: 8px;
+  margin: 6px 0;
+}

@@ -1,0 +1,66 @@
+/* Thống kê: biểu đồ cột & biểu đồ thanh ngang */
+.cols {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 190px;
+  overflow-x: auto;
+}
+
+.col {
+  flex: 1;
+  min-width: 34px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.cols.dense .col {
+  min-width: 20px;
+}
+
+.col .bar {
+  width: 100%;
+  background: var(--navy);
+  border-radius: 4px 4px 0 0;
+  height: calc(var(--h, 0) * 1%);
+}
+
+.col .bar.has {
+  min-height: 2px;
+}
+
+.col small {
+  font-size: 10px;
+  color: var(--mut);
+}
+
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.hb {
+  margin: 9px 0;
+}
+
+.hb .line {
+  border: 0;
+  padding: 0;
+}
+
+.hb-track {
+  background: #eee;
+  border-radius: 4px;
+  height: 8px;
+}
+
+.hb-fill {
+  background: var(--gold);
+  height: 8px;
+  border-radius: 4px;
+  width: calc(var(--w, 0) * 1%);
+}

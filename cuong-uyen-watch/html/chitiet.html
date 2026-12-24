@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm | Cường Uyên Watches</title>
+  <link rel="stylesheet" href="css/dungchung.css">
+  <link rel="stylesheet" href="css/chitiet.css">
+  <script type="module" src="js/trang/chitiet.js"></script>
+</head>
+<body data-page="detail">
+  <header id="header">
+    <div class="wrap bar">
+      <a class="logo" href="trangchu.html"> Cường Uyên <small>Watches</small></a>
+      <button type="button" class="burger" aria-label="Menu">☰</button>
+      <nav id="menu">
+        <a href="trangchu.html">Trang chủ</a>
+        <a href="sanpham.html" class="on">Sản phẩm</a>
+        <a href="khuyenmai.html">Khuyến mãi</a>
+        <a href="dathang.html">Đặt hàng</a>
+        <span class="nav-sp"></span>
+        <a href="dangnhap.html" data-guest>Đăng nhập</a>
+        <a href="dangky.html" data-guest class="btn sm">Đăng ký</a>
+        <a href="donhang.html" data-auth="user" hidden>Đơn hàng của tôi</a>
+        <a href="../admin/trangchu.html" data-auth="staff" hidden>Quản trị</a>
+        <a href="#" id="navLogout" data-auth="user" hidden>Đăng xuất</a>
+        <span class="who" id="navWho" data-auth="user" hidden></span>
+        <a href="giohang.html" class="cart-link">Giỏ hàng <b class="badge">0</b></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumb"><a href="trangchu.html">Trang chủ</a> / <a href="sanpham.html">Sản phẩm</a> / <span id="crumbName">Chi tiết</span></p>
+      <div id="detailBox"></div>
+
+      <div id="detailExtra">
+        <div class="tabs">
+          <button type="button" class="on" data-t="t1">Mô tả</button>
+          <button type="button" class="on" data-t="t2" hidden>Thông số kỹ thuật</button>
+          <button type="button" data-t="t3">Chính sách</button>
+        </div>
+        <div class="tabbody" id="t1"></div>
+        <div class="tabbody" id="t2" hidden>
+          <table class="spec"><tbody id="specBody"></tbody></table>
+        </div>
+        <div class="tabbody" id="t3" hidden>
+          <p>• Bảo hành máy 5 năm, bảo hành pin 1 năm tại cửa hàng Cường Uyên.<br>
+- Đổi trả miễn phí trong 30 ngày nếu lỗi nhà sản xuất.<br>
+- Giao hàng toàn quốc, kiểm tra hàng trước khi thanh toán.</p>
+        </div>
+
+        <h2 class="title">Sản phẩm liên quan</h2>
+        <div class="grid" id="related"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div class="wrap">
+      <div><b> Cường Uyên Watches</b><p>Đồng hồ chính hãng – Bảo hành 5 năm – Đổi trả 30 ngày.</p></div>
+      <div><b>Liên hệ</b><p> 123 Đường Láng, Đống Đa, Hà Nội<br> 0900 000 000<br> atranvan096@gmail.com</p></div>
+      <div><b> 2026</b><p>Cường Uyên Watches </p></div>
+    </div>
+  </footer>
+
+  <template id="tpl-card">
+    <article class="card">
+      <a class="imgbox" data-f="url">
+        <img data-f="img" data-pid="" alt="" loading="lazy">
+        <span class="tag" data-if="pct" hidden></span>
+        <span class="tag out" data-if="out" hidden>Hết hàng</span>
+      </a>
+      <div class="body">
+        <small data-f="meta"></small>
+        <h3><a data-f="url" data-f-text="name"></a></h3>
+        <div class="price">
+          <span data-f="price"></span>
+          <s data-if="old" hidden data-f="old"></s>
+        </div>
+        <button type="button" class="btn" data-add-id=""></button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhà cung cấp | Quản trị Cường Uyên Watches</title>
+  <link rel="stylesheet" href="../../html/css/dungchung.css">
+  <link rel="stylesheet" href="../css/dungchung.css">
+</head>
+<body data-page="sup">
+  <header id="header">
+    <div class="wrap bar">
+      <a class="logo" href="../../html/trangchu.html">⚙ Quản trị <small>Cường Uyên</small></a>
+      <nav id="nv">
+        <span class="who" id="navWho" hidden></span>
+        <a href="../../html/trangchu.html" id="navSite">Về website</a>
+        <a href="#" id="out" hidden>Đăng xuất</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap" id="gate" hidden>
+      <form id="f" class="box narrow">
+        <h2>Đăng nhập quản trị</h2>
+        <p class="bad" id="gateDenied" hidden>Tài khoản này không có quyền quản trị.</p>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Mật khẩu<input name="pass" type="password" required></label>
+        <button class="btn big">Đăng nhập</button>
+        <p class="hint">Mặc định: admin@cuonguyen.vn / admin123</p>
+      </form>
+    </div>
+
+    <div class="adm" id="app" hidden>
+      <aside class="side">
+        <a href="../trangchu.html" data-tab="dash" data-perm="dash">📊 Tổng quan</a>
+        <a href="products.html" data-tab="prod" data-perm="prod">⌚ Sản phẩm</a>
+        <a href="categories.html" data-tab="cat" data-perm="cat">🗂️ Danh mục</a>
+        <a href="suppliers.html" data-tab="sup" data-perm="sup" class="on">🏭 Nhà cung cấp</a>
+        <a href="orders.html" data-tab="ord" data-perm="ord">🧾 Đơn hàng</a>
+        <a href="promo.html" data-tab="promo" data-perm="promo">🏷️ Khuyến mãi</a>
+        <a href="stats.html" data-tab="stats" data-perm="stats">📈 Thống kê</a>
+        <a href="staff.html" data-tab="staff" data-perm="staff">🧑‍💼 Nhân viên</a>
+        <a href="users.html" data-tab="usr" data-perm="usr">👥 Khách hàng</a>
+      </aside>
+
+      <section class="content">
+        <div class="panel" id="p-sup">
+          <div class="tb"><h2>Nhà cung cấp</h2><button class="btn" data-act="editS">+ Thêm nhà cung cấp</button></div>
+          <div class="tablewrap"><table>
+            <thead><tr><th>Nhà cung cấp</th><th>Người liên hệ</th><th>Liên lạc</th><th>Địa chỉ</th><th>Sản phẩm</th><th></th></tr></thead>
+            <tbody id="supBody"></tbody>
+          </table></div>
+          <p class="empty" hidden>Chưa có nhà cung cấp nào.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="dlgSup">
+    <form id="sf">
+      <h2 data-f="title"></h2>
+      <label>Tên nhà cung cấp<input name="name" required></label>
+      <div class="g2">
+        <label>Người liên hệ<input name="contact"></label>
+        <label>Điện thoại<input name="phone" required></label>
+      </div>
+      <label>Email<input name="email" type="email"></label>
+      <label>Địa chỉ<input name="address"></label>
+      <label>Ghi chú<textarea name="note" rows="2"></textarea></label>
+      <div class="row"><button class="btn">Lưu</button><button type="button" class="btn alt" data-act="closeDlg">Hủy</button></div>
+    </form>
+  </dialog>
+
+  <template id="tpl-sup-row">
+    <tr>
+      <td><b data-f="name"></b><small data-if="note" hidden><br><span data-f="note"></span></small></td>
+      <td data-f="contact"></td>
+      <td><small><span data-f="phone"></span><br><span data-f="email"></span></small></td>
+      <td><small data-f="address"></small></td>
+      <td><span data-f="count"></span><small data-if="names" hidden><br><span data-f="names"></span></small></td>
+      <td class="act">
+        <button class="btn sm alt" data-act="editS">Sửa</button>
+        <button class="btn sm danger" data-act="delS">Xóa</button>
+      </td>
+    </tr>
+  </template>
+
+  <script type="module" src="../js/pages/nhacungcap.js"></script>
+</body>
+</html>
